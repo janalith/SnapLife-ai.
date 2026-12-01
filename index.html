@@ -101,7 +101,15 @@ $('photo').addEventListener('change',async e=>{
 });
 $('saveBtn').addEventListener('click',async()=>{
  const title=$('title').value.trim();if(!title){$('status').textContent='Please add a title before saving.';$('title').focus();return}
- const item={id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),title,category:$('category').value,reminder:$('date').value,text:$('notes').value.trim(),image:selectedImage,created:Date.now()};
+ const item = {
+  id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
+  title,
+  category: $('category').value,
+  reminder: $('date').value,
+  notes: $('notes').value.trim(),
+  image: selectedImage,
+  created: Date.now()
+};
  try{await putItem(item);$('status').textContent='Saved on this device.';clearForm(false);await render()}catch(e){$('status').textContent='Could not save. Your browser storage may be full.'}
 });
 function clearForm(clearStatus=true){$('title').value='';$('category').value='General';$('date').value='';$('notes').value='';$('photo').value='';selectedImage=null;selectedData='';$('progress').style.display='none';$('bar').style.width='0';if(clearStatus)$('status').textContent=''}
