@@ -109,4 +109,12 @@ $('clearBtn').addEventListener('click',()=>clearForm());$('search').addEventList
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 render();
 </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+window.snaplifeSupabase = window.supabase.createClient(
+  "https://znirxkaqdoaucktdxkrb.supabase.co",
+  "sb_publishable_A1t_Nl5bTqQhDLSFm0rjUA_91Wj_bWr"
+);
+console.log("SnapLife AI Supabase ready!");
+</script>
 </body></html>
