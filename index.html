@@ -27,8 +27,19 @@ footer{text-align:center;color:#8494a9;font-size:11px;padding:0 20px 28px;letter
 @media(max-width:420px){.formrow{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:1/-1}.hero h2{font-size:33px}.toolbar select{width:100%}}
 </style>
 </head>
-<body>
-<header>
+</body>
+<div id="accountBox" style="padding:20px;text-align:center;">
+  <h2>Welcome to SnapLife AI</h2>
+  <p>Your private space for important memories and information.</p>
+  <input id="email" type="email" placeholder="Email address">
+  <br><br>
+  <input id="password" type="password" placeholder="Password">
+  <br><br>
+  <button type="button" id="snapSignUp">Create Account</button>
+<button type="button" id="snapLogin">Log In</button>
+  
+</div>
+  <header>
   <div class="brand"><div class="logo">⌕</div><div><h1>SnapLife AI</h1><div class="tagline">YOUR PERSONAL INFORMATION ASSISTANT</div></div></div>
   <section class="hero"><h2>Your important things.<br>Easy to find.</h2><p>Save screenshots and pictures, read their text, and search your personal information in one place.</p></section>
 </header>
@@ -112,6 +123,64 @@ $('saveBtn').addEventListener('click',async()=>{
 };
  try{await putItem(item);$('status').textContent='Saved on this device.';clearForm(false);await render()}catch(e){$('status').textContent='Could not save. Your browser storage may be full.'}
 });
+document.getElementById("snapSignUp").addEventListener("click", async () => {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  if (!email || password.length < 6) {
+    alert("Enter your email and a password of at least 6 characters.");
+    return;
+  }
+
+  const { error } = await window.snaplifeSupabase.auth.signUp({
+    email,
+    password
+  });
+
+  alert(error ? error.message : "Account created! Check your email if confirmation is required.");
+});
+
+document.getElementById("snapLogin").addEventListener("click", async () => {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  const { error } = await window.snaplifeSupabase.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  alert(error ? error.message : "You are logged in!");
+});
+
+document.getElementById("snapSignUp").addEventListener("click", async () => {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  if (!email || password.length < 6) {
+    alert("Enter your email and a password of at least 6 characters.");
+    return;
+  }
+
+  const { error } = await window.snaplifeSupabase.auth.signUp({
+    email,
+    password
+  });
+
+  alert(error ? error.message : "Account created! Check your email if confirmation is required.");
+});
+
+document.getElementById("snapLogin").addEventListener("click", async () => {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  const { error } = await window.snaplifeSupabase.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  alert(error ? error.message : "You are logged in!");
+});
+
 function clearForm(clearStatus=true){$('title').value='';$('category').value='General';$('date').value='';$('notes').value='';$('photo').value='';selectedImage=null;selectedData='';$('progress').style.display='none';$('bar').style.width='0';if(clearStatus)$('status').textContent=''}
 $('clearBtn').addEventListener('click',()=>clearForm());$('search').addEventListener('input',render);$('filter').addEventListener('change',render);
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
@@ -124,5 +193,6 @@ window.snaplifeSupabase = window.supabase.createClient(
   "sb_publishable_A1t_Nl5bTqQhDLSFm0rjUA_91Wj_bWr"
 );
 console.log("SnapLife AI Supabase ready!");
+
 </script>
 </body></html>
