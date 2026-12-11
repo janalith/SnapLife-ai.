@@ -76,7 +76,38 @@ footer{text-align:center;color:#8494a9;font-size:11px;padding:0 20px 28px;letter
   </div>
 </main>
 <footer>SnapLife AI · Early prototype · Your information stays in this browser on this device</footer>
-<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js">
+  
+document.getElementById("snapSignUp").addEventListener("click", async () => {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  if (!email || password.length < 6) {
+    alert("Enter your email and a password of at least 6 characters.");
+    return;
+  }
+
+  const { error } = await window.snaplifeSupabase.auth.signUp({
+    email: email,
+    password: password
+  });
+
+  alert(error ? error.message : "Account created! Check your email.");
+});
+
+document.getElementById("snapLogin").addEventListener("click", async () => {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  const { error } = await window.snaplifeSupabase.auth.signInWithPassword({
+    email: email,
+    password: password
+  });
+
+  alert(error ? error.message : "You are logged in!");
+});
+
+</script>
 <script>
 const DB='snaplife-ai-db', STORE='items';
 let selectedImage=null, selectedData='';
